@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayash Kaushik Dhital — Legal Researcher & Investigative Journalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   🎨 EASY TO MODIFY — CHANGE THESE VARIABLES TO RESTYLE SITE
+   ============================================================ */
+:root {
+  --sidebar-bg: #1a1f2e;
+  --sidebar-accent: #2a3148;
+  --sidebar-text: #a8b4cc;
+  --sidebar-active: #4f8ef7;
+  --sidebar-width: 260px;
+
+  --content-bg: #f7f8fc;
+  --card-bg: #ffffff;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+
+  --accent: #1e40af;        /* ← Change this to change main accent color */
+  --accent-light: #dbeafe;
+  --accent-gold: #c9a227;
+  --accent-red: #dc2626;
+
+  --border: #e5e7eb;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.05);
+  --shadow-lg: 0 4px 6px rgba(0,0,0,0.07), 0 20px 40px rgba(0,0,0,0.1);
+
+  --radius: 12px;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--content-bg);
+  color: var(--text-primary);
+  display: flex;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   SIDEBAR — Left navigation panel
+   ============================================================ */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 28px 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* ── PROFILE PHOTO — Replace the src with your own photo URL ── */
+.profile-photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--sidebar-active);
+  display: block;
+  margin-bottom: 14px;
+  background: var(--sidebar-accent);
+}
+
+/* Placeholder shown when no photo is set */
+.profile-photo-placeholder {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2a3f7e, #4f8ef7);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 26px; font-weight: 700;
+  color: #fff;
+  margin-bottom: 14px;
+  border: 3px solid var(--sidebar-active);
+  flex-shrink: 0;
+}
+
+.sidebar-name {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+}
+.sidebar-title {
+  font-size: 11px;
+  color: var(--sidebar-text);
+  margin-top: 4px;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+/* Nav Links */
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(168,180,204,0.5);
+  padding: 20px 20px 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: var(--sidebar-text);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.nav-link:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+.nav-link.active {
+  background: rgba(79,142,247,0.12);
+  color: var(--sidebar-active);
+  border-left-color: var(--sidebar-active);
+}
+.nav-icon { font-size: 15px; width: 18px; text-align: center; }
+
+/* Sidebar footer */
+.sidebar-footer {
+  margin-top: auto;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.sidebar-contact-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11.5px;
+  color: var(--sidebar-text);
+  margin-bottom: 6px;
+  word-break: break-all;
+}
+.sidebar-contact-item a { color: var(--sidebar-text); text-decoration: none; }
+.sidebar-contact-item a:hover { color: var(--sidebar-active); }
+
+/* Mobile hamburger */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 200;
+  background: var(--sidebar-bg);
+  border: none;
+  color: #fff;
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  font-size: 20px;
+  cursor: pointer;
+  align-items: center; justify-content: center;
+}
+.sidebar-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+.main {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  padding: 0 0 60px;
+}
+
+/* ============================================================
+   HERO SECTION — Top banner
+   ============================================================ */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a6e 50%, #1e40af 100%);
+  padding: 60px 48px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(79,142,247,0.2), transparent 70%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 40%;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,162,39,0.12), transparent 70%);
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(79,142,247,0.2);
+  border: 1px solid rgba(79,142,247,0.4);
+  color: #93c5fd;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.hero h1 span { color: #93c5fd; }
+.hero-subtitle {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+.hero-badges {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.hero-badge {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ============================================================
+   STATS BAR
+   ============================================================ */
+.stats-bar {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.stat-item {
+  padding: 20px 24px;
+  border-right: 1px solid var(--border);
+  text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+.stat-value {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   CONTENT SECTIONS
+   ============================================================ */
+.content-wrapper {
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+/* SECTION CARD */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.card-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.card-header-icon {
+  width: 32px; height: 32px;
+  background: var(--accent-light);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.card-header h2 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.card-body { padding: 24px; }
+
+/* ── PROFILE SECTION ── */
+.profile-text {
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.profile-text strong { color: var(--text-primary); }
+
+/* ── TIMELINE (Education / Experience) ── */
+.timeline { list-style: none; }
+.timeline-item {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 28px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--accent-light);
+}
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: 4px; top: 18px;
+  width: 2px;
+  height: calc(100% + 10px);
+  background: var(--border);
+}
+.timeline-item:last-child::after { display: none; }
+.timeline-date {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.timeline-title {
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.timeline-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+.timeline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+.timeline-list {
+  list-style: none;
+  margin-top: 8px;
+}
+.timeline-list li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 3px 0 3px 16px;
+  position: relative;
+  line-height: 1.5;
+}
+.timeline-list li::before {
+  content: '›';
+  position: absolute; left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ── RESEARCH / ACHIEVEMENT ITEMS ── */
+.research-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.research-item:hover {
+  box-shadow: var(--shadow);
+  border-color: #bfdbfe;
+}
+.research-item:last-child { margin-bottom: 0; }
+.research-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 100px;
+  margin-bottom: 8px;
+}
+.tag-blue { background: var(--accent-light); color: var(--accent); }
+.tag-gold { background: #fef9c3; color: #854d0e; }
+.tag-red  { background: #fee2e2; color: #991b1b; }
+.tag-green{ background: #dcfce7; color: #166534; }
+.research-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.research-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.research-desc {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ── SKILLS GRID ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.skill-item {
+  background: var(--content-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.skill-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.skill-detail {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ── PUBLICATIONS ── */
+.pub-item {
+  display: flex; gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.pub-item:last-child { border-bottom: none; padding-bottom: 0; }
+.pub-num {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.pub-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+  line-height: 1.4;
+}
+.pub-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.pub-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+
+/* ── SIDEBAR CARDS (right column) ── */
+.side-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.side-card-header {
+  background: linear-gradient(135deg, #1e3a6e, #1e40af);
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.side-card-title {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+.side-card-body { padding: 16px 18px; }
+
+.contact-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.contact-row:last-child { margin-bottom: 0; }
+.contact-icon {
+  width: 28px; height: 28px;
+  background: var(--accent-light);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.contact-label { font-size: 10px; color: var(--text-muted); margin-bottom: 1px; }
+.contact-value { font-weight: 500; color: var(--text-primary); font-size: 13px; }
+.contact-value a { color: var(--accent); text-decoration: none; }
+.contact-value a:hover { text-decoration: underline; }
+
+.lang-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.lang-item:last-child { border-bottom: none; }
+.lang-name { font-weight: 500; color: var(--text-primary); }
+.lang-level {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-weight: 600;
+}
+.level-native { background: #dcfce7; color: #166534; }
+.level-prof   { background: var(--accent-light); color: var(--accent); }
+.level-conv   { background: #fef9c3; color: #854d0e; }
+
+.doc-item {
+  display: flex; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  align-items: flex-start;
+}
+.doc-item:last-child { border-bottom: none; }
+.doc-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* Achievement items */
+.achieve-item {
+  display: flex; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: flex-start;
+}
+.achieve-item:last-child { border-bottom: none; padding-bottom: 0; }
+.achieve-icon {
+  font-size: 18px; width: 26px; text-align: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.achieve-text {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.achieve-text strong { color: var(--text-primary); }
+
+/* ── MEDIA COVERAGE BADGES ── */
+.media-grid {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 12px;
+}
+.media-badge {
+  display: flex; align-items: center; gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.media-badge span { color: var(--text-muted); font-weight: 400; font-size: 11px; }
+
+/* FOIA highlight box */
+.foia-box {
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.foia-icon { font-size: 22px; }
+.foia-text { font-size: 13px; color: #1e40af; line-height: 1.55; }
+.foia-text strong { font-weight: 700; }
+
+/* FOOTER */
+.page-footer {
+  background: var(--sidebar-bg);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+/* ============================================================
+   RESPONSIVE — Mobile friendly
+   ============================================================ */
+@media (max-width: 900px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 700px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .hamburger { display: flex; }
+  .main { margin-left: 0; }
+  .hero { padding: 56px 20px 36px; }
+  .content-wrapper { padding: 20px 16px; }
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .skills-grid { grid-template-columns: 1fr; }
+}
+
+/* ── PRINT STYLES ── */
+@media print {
+  .sidebar, .hamburger { display: none !important; }
+  .main { margin-left: 0; }
+  .hero { background: #1e40af !important; -webkit-print-color-adjust: exact; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card, .side-card {
+  animation: fadeUp 0.4s ease both;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============================================================
+     MOBILE HAMBURGER BUTTON
+     ============================================================ -->
+<button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <!--
+      HOW TO ADD YOUR PHOTO:
+      Option 1 — Remove the placeholder div below and uncomment the img tag,
+                  then set src="your-photo.jpg" (put photo in same folder)
+      Option 2 — Use an online photo URL: src="https://..."
+    -->
+    <!-- <img class="profile-photo" src="your-photo.jpg" alt="Prayash Kaushik Dhital"> -->
+    <div class="profile-photo-placeholder">PK</div>
+
+    <div class="sidebar-name">Prayash Kaushik Dhital</div>
+    <div class="sidebar-title">BALLB Candidate · Legal Researcher<br>Investigative Journalist</div>
+  </div>
+
+  <span class="nav-section-label">Navigation</span>
+  <a href="#profile"      class="nav-link active"><span class="nav-icon">👤</span> Profile</a>
+  <a href="#education"    class="nav-link"><span class="nav-icon">🎓</span> Education</a>
+  <a href="#research"     class="nav-link"><span class="nav-icon">🔍</span> Legal Research</a>
+  <a href="#publications" class="nav-link"><span class="nav-icon">📰</span> Publications</a>
+  <a href="#skills"       class="nav-link"><span class="nav-icon">⚡</span> Skills</a>
+  <a href="#achievements" class="nav-link"><span class="nav-icon">🏆</span> Achievements</a>
+  <a href="#documents"    class="nav-link"><span class="nav-icon">📄</span> Documents</a>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-contact-item">📍 Kamane-8, Hetauda, Makwanpur, Nepal</div>
+    <div class="sidebar-contact-item">📞 <a href="tel:+9779840038769">+977-9840038769</a></div>
+    <div class="sidebar-contact-item">✉️ <a href="mailto:prayashkaushik@gmail.com">prayashkaushik@gmail.com</a></div>
+  </div>
+</aside>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">⚖️ BALLB · Rajarshi Janak University · Batch 2022</div>
+      <h1>Prayash Kaushik<br><span>Dhital</span></h1>
+      <p class="hero-subtitle">
+        Legal researcher and investigative journalist who has filed RTI and FOIA requests
+        across Nepal and the United States — receiving official correspondence from
+        US Indo-Pacific Command in Hawaii. Published in national media. Student rights activist.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">⚖️ Legal Researcher</span>
+        <span class="hero-badge">📰 Investigative Journalist</span>
+        <span class="hero-badge">✊ Student Rights Activist</span>
+        <span class="hero-badge">🌏 FOIA / RTI Specialist</span>
+        <span class="hero-badge">CGPA 3.00 / 4.00 First Division</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-value">3</div>
+      <div class="stat-label">Published Investigations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">5+</div>
+      <div class="stat-label">RTI / FOIA Requests Filed</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">3.00</div>
+      <div class="stat-label">CGPA — First Division</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">1200+</div>
+      <div class="stat-label">Media Shares on Single Story</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT GRID -->
+  <div class="content-wrapper">
+
+    <!-- ── LEFT COLUMN ── -->
+    <div class="left-col">
+
+      <!-- PROFILE -->
+      <section id="profile" class="card">
+        <div class="card-header">
+          <div class="card-header-icon">👤</div>
+          <h2>Personal Profile</h2>
+        </div>
+        <div class="card-body">
+          <p class="profile-text">
+            Determined and purpose-driven <strong>BALLB candidate at Rajarshi Janak University (Batch 2022)</strong>, 
+            maintaining First Division CGPA of 3.00 out of 4.00. A self-taught investigative journalist and legal researcher who
+            has filed <strong>Right to Information (RTI)</strong> requests to multiple Nepal government ministries and 
+            <strong>US Freedom of Information Act (FOIA)</strong> requests to the US Air Force and US Indo-Pacific Command (INDOPACOM), 
+            receiving official correspondence from US military headquarters in Hawaii.
+          </p>
+          <br>
+          <p class="profile-text">
+            A published author on national sovereignty and geopolitics in Nepal's national media. A student rights activist who
+            filed an official complaint to Nepal's <strong>Commission for Investigation of Abuse of Authority (CIAA)</strong> 
+            and submitted memoranda to the Prime Minister's Office, the Chief Minister of Madhesh Province, and the Ministry of Education.
+            Demonstrated exceptional practical legal skills with <strong>A-grade performance</strong> across all Clinical Practice subjects.
+          </p>
+
+          <div class="foia-box">
+            <div class="foia-icon">🇺🇸</div>
+            <div class="foia-text">
+              <strong>Notable First:</strong> Believed to be the first Nepali law student to receive official correspondence from 
+              US Indo-Pacific Command (INDOPACOM), Camp HM Smith, Hawaii through a FOIA request — Case No. 2026-F-022, 
+              signed by FOIA Program Manager Rose Greco (February 17, 2026).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION -->
+      <section id="education" class="card">
+        <div class="card-header">
+          <div class="card-header-icon">🎓</div>
+          <h2>Education</h2>
+        </div>
+        <div class="card-body">
+          <ul class="timeline">
+
+            <li class="timeline-item">
+              <div class="timeline-date">2022 — Present (Semester 8 of 10)</div>
+              <div class="timeline-title">Bachelor of Arts and Laws (BALLB) — Ongoing</div>
+              <div class="timeline-subtitle">Rajarshi Janak University, University Campus Janakpurdham · Faculty of Humanities and Law</div>
+              <span class="timeline-badge">✅ CGPA 3.00 / 4.00 — First Division</span>
+              <ul class="timeline-list">
+                <li>Registration No: 1-3-2-015-2022</li>
+                <li>Best semester: Semester 3 — SGPA 3.35 | Consistent First Division across all semesters</li>
+                <li>Specialisation: Criminal Law, Civil Law, Clinical Practice, Constitutional Law, Evidence Law</li>
+                <li>Exceptional performance in all Clinical Practice subjects — A grades in Legal Drafting, Criminal Trial Advocacy, Civil Case Drafting</li>
+                <li>Cleared all back examinations in first attempt (Semester 1)</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-date">2078 BS / 2021 AD</div>
+              <div class="timeline-title">School Leaving Certificate — Grade XII (Law Stream)</div>
+              <div class="timeline-subtitle">Siddhartha Secondary School, Hetauda, Makwanpur · National Examinations Board (NEB)</div>
+              <span class="timeline-badge">📜 GPA 2.29 / 4.00 | Issue No: 04-058672</span>
+              <ul class="timeline-list">
+                <li>Outstanding performance: Legal Drafting Practical — A+ (100% equivalent)</li>
+                <li>Legal Drafting Theory — B+ | Subjects: Constitutional Law, Criminal Law, Civil Law, Human Rights</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-date">2077 BS / 2020 AD</div>
+              <div class="timeline-title">Grade XI Annual Examination (Law Stream)</div>
+              <div class="timeline-subtitle">Shree Siddhartha Secondary School, Hetauda, Makwanpur</div>
+              <span class="timeline-badge">📜 GPA 2.72 / 4.00 — Good</span>
+              <ul class="timeline-list">
+                <li>Subjects: Nepali Legal System (B+), Constitutional Law & Nepali Constitution (B), General Principle & Theory of Law (C+)</li>
+              </ul>
+            </li>
+
+            <li class="timeline-item">
+              <div class="timeline-date">2075 BS / 2019 AD</div>
+              <div class="timeline-title">Secondary Education Examination (SEE) — Grade X</div>
+              <div class="timeline-subtitle">Bhutan Devi Ma Vi, Hetauda, Makwanpur · National Examinations Board</div>
+              <span class="timeline-badge">📜 GPA 2.60 / 4.00 | Symbol No: 0334466B</span>
+              <ul class="timeline-list">
+                <li>Outstanding practical scores: A+ in Science, Social Studies, Health & Environment, Office Management</li>
+                <li>Office Management & Accounting — B+ (highest academic subject score)</li>
+              </ul>
+            </li>
+
+          </ul>
+        </div>
+      </section>
+
+      <!-- LEGAL RESEARCH -->
+      <section id="research" class="card">
+        <div class="card-header">
+          <div class="card-header-icon">🔍</div>
+          <h2>Legal Research & Investigative Work</h2>
+        </div>
+        <div class="card-body">
+
+          <div class="research-item">
+            <span class="research-tag tag-blue">🌐 International FOIA · Nov 2025 — Present</span>
+            <div class="research-title">Investigative Journalist & RTI/FOIA Researcher</div>
+            <div class="research-meta">Independent · Published in National Media · Nepal & International</div>
+            <div class="research-desc">
+              Authored a 3-part investigative series on US military C-17 Globemaster landing at Tribhuvan International Airport 
+              (Nov 9, 2025), questioning Nepal's national sovereignty and non-alignment policy.
+            </div>
+            <ul class="timeline-list" style="margin-top:10px">
+              <li>Filed RTI requests under Nepal's Soochanako Hak Ain 2064 to the Ministry of Foreign Affairs, Ministry of Defence, Ministry of Home Affairs, and CAAN</li>
+              <li>Filed FOIA requests to the US Air Force — received official response Case No. 2026-01711-F (December 16, 2025)</li>
+              <li>Received official correspondence from US INDOPACOM, Camp HM Smith, Hawaii — Case No. 2026-F-022 (February 17, 2026)</li>
+              <li>Applied Chicago Convention 1944, Vienna Convention 1961, Nepal Civil Aviation Act 2015, Nepal Constitution Article 27</li>
+              <li>Exposed contradictions between Nepal's Foreign Ministry and Home Ministry responses — published with official document appendices</li>
+              <li>Published: Hank Today — Parts 1 (Feb 20), 2 (Feb 21), 3 (Mar 9, 2026)</li>
+            </ul>
+          </div>
+
+          <div class="research-item">
+            <span class="research-tag tag-red">✊ Student Rights · Aug — Sep 2024</span>
+            <div class="research-title">Student Rights Activist & CIAA Complainant</div>
+            <div class="research-meta">Akhil (Samajwadi) — Rajarshi Janak University Campus · Janakpurdham & Kathmandu</div>
+            <div class="research-desc">
+              Filed an official complaint to Nepal's CIAA, Kathmandu, against Rajarshi Janak University for granting BALLB affiliation 
+              to 15 private colleges in violation of Nepal Bar Council Rules 2077, Rule 17.
+            </div>
+            <ul class="timeline-list" style="margin-top:10px">
+              <li>Submitted memoranda to: Prime Minister's Office (Singha Durbar), Chief Minister of Madhesh Province, Ministry of Education, UGC, and Nepal Bar Council</li>
+              <li>Used RTI to request official university information — university refused to respond</li>
+              <li>Case covered by Annapurna Post (467 shares), Ratopati (1,200+ shares), and Janapatrika</li>
+              <li>Cited: CIAA Act 2048 Section 4 & 8, Bar Council Rules 2077 Rule 17 Sub-rule 1, 3, 4, 5</li>
+              <li>Successfully highlighted risk that students could be barred from Nepal Bar Council advocacy examinations</li>
+            </ul>
+          </div>
+
+          <div class="research-item">
+            <span class="research-tag tag-gold">🗳️ Student Leadership · Jul — Aug 2024</span>
+            <div class="research-title">Student Union President Candidate (Sabhapati)</div>
+            <div class="research-meta">Akhil (Samajwadi) — Rajarshi Janak University Campus · Shrawan 2081 BS</div>
+            <div class="research-desc">
+              Contested as Sabhapati (President) candidate in the University Campus Student Union election. 
+              Described as 'Jehendar Vidyarthi' (talented/brilliant student) by Janapatrika national newspaper.
+              Platform focused on academic rights, legal education standards, and progressive student welfare.
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- PUBLICATIONS -->
+      <section id="publications" class="card">
+        <div class="card-header">
+          <div class="card-header-icon">📰</div>
+          <h2>Publications & Media</h2>
+        </div>
+        <div class="card-body">
+
+          <div class="pub-item">
+            <div class="pub-num">3</div>
+            <div>
+              <div class="pub-title">कूटनीतिक आवरणमा अमेरिकी सेनाको 'इन्डो–प्यासिफिक' अपरेसन — भाग ३</div>
+              <div class="pub-meta">Hank Today · March 9, 2026</div>
+              <div class="pub-desc">Analysis of INDOPACOM Case 2026-F-022 confirming Nepal C-17 landing as active US military operation. Exposed Nepal government's claims as contradicted by Pentagon's own documents.</div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <div class="pub-num">2</div>
+            <div>
+              <div class="pub-title">एउटै सरकार, दुईथरी जवाफ — भाग २</div>
+              <div class="pub-meta">Hank Today · February 21, 2026</div>
+              <div class="pub-desc">Exposed contradiction between Nepal Foreign Ministry and Home Ministry responses to RTI requests regarding 18 US military personnel in Kathmandu. Argued violations of RTI Act Section 32.</div>
+            </div>
+          </div>
+
+          <div class="pub-item">
+            <div class="pub-num">1</div>
+            <div>
+              <div class="pub-title">आकाशको अतिक्रमण र सार्वभौमिकताको स्खलन — भाग १</div>
+              <div class="pub-meta">Hank Today · February 20, 2026</div>
+              <div class="pub-desc">Original investigative piece on US Air Force C-17 Globemaster landing at TIA. Published with 7 official government document appendices. Argued violation of Chicago Convention, Vienna Convention, and Nepal Civil Aviation Act 2015.</div>
+            </div>
+          </div>
+
+          <!-- Media Coverage -->
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.07em; color: var(--text-muted); margin-bottom:10px;">Media Coverage (as subject)</div>
+            <div class="media-grid">
+              <div class="media-badge">📰 Annapurna Post <span>467 shares · CIAA complaint</span></div>
+              <div class="media-badge">🔴 Ratopati Online <span>1,200+ shares · 1.7M FB followers</span></div>
+              <div class="media-badge">📄 Janapatrika <span>Student Union candidate</span></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="card">
+        <div class="card-header">
+          <div class="card-header-icon">⚡</div>
+          <h2>Key Skills & Competencies</h2>
+        </div>
+        <div class="card-body">
+          <div class="skills-grid">
+            <div class="skill-item">
+              <div class="skill-name">⚖️ Legal Research</div>
+              <div class="skill-detail">RTI/FOIA filing, case law analysis, treaty interpretation, legislative analysis, evidence gathering</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">✍️ Legal Drafting</div>
+              <div class="skill-detail">Criminal case documents (A grade), Civil case documents (A grade), Legal drafting A+ (Grade XII)</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">🏛️ Clinical Practice</div>
+              <div class="skill-detail">Criminal Trial Advocacy (B+), Civil Trial Advocacy (B+), Interaction with Lawyers & Prosecutors (B+)</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">🔎 Investigative Skills</div>
+              <div class="skill-detail">Multi-jurisdictional RTI/FOIA, document analysis, cross-ministry contradiction analysis, geopolitical research</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">📢 Communication</div>
+              <div class="skill-detail">Published national journalist (Nepali), public advocacy, student leadership, memorandum writing</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">💻 Digital Skills</div>
+              <div class="skill-detail">Legal research databases, RTI online portals, US FOIA online system, document analysis</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">📜 Laws Applied</div>
+              <div class="skill-detail">Nepal RTI Act 2064, CIAA Act 2048, Bar Council Rules 2077, Chicago Convention 1944, Vienna Convention 1961, US FOIA</div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-name">🌐 Languages</div>
+              <div class="skill-detail">Nepali (Native) · English (Professional) · Hindi (Conversational)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section id="achievements" class="card">
+        <div class="card-header">
+          <div class="card-header-icon">🏆</div>
+          <h2>Notable Achievements</h2>
+        </div>
+        <div class="card-body">
+
+          <div class="achieve-item">
+            <div class="achieve-icon">🇺🇸</div>
+            <div class="achieve-text"><strong>First Nepali law student</strong> known to have successfully received official correspondence from US Indo-Pacific Command (INDOPACOM), Hawaii, through FOIA request</div>
+          </div>
+
+          <div class="achieve-item">
+            <div class="achieve-icon">📰</div>
+            <div class="achieve-text">Published <strong>3-part investigative series</strong> on US military operations in Nepal — cited official documents from 5 government bodies across 2 countries</div>
+          </div>
+
+          <div class="achieve-item">
+            <div class="achieve-icon">⚖️</div>
+            <div class="achieve-text">Filed <strong>landmark CIAA complaint</strong> covered by 3 national newspapers, protecting future legal education students' Bar Council exam eligibility</div>
+          </div>
+
+          <div class="achieve-item">
+            <div class="achieve-icon">🗞️</div>
+            <div class="achieve-text">Named directly by <strong>Annapurna Post</strong> (Nepal's leading daily) as a BALLB student holding the government legally accountable</div>
+          </div>
+
+          <div class="achieve-item">
+            <div class="achieve-icon">🎓</div>
+            <div class="achieve-text">Maintained <strong>First Division CGPA 3.00</strong> while simultaneously conducting active legal research, journalism and student advocacy</div>
+          </div>
+
+          <div class="achieve-item">
+            <div class="achieve-icon">✅</div>
+            <div class="achieve-text">Demonstrated <strong>consistent A-grade</strong> practical legal skills in all Clinical Practice subjects throughout BALLB programme</div>
+          </div>
+
+          <div class="achieve-item">
+            <div class="achieve-icon">💪</div>
+            <div class="achieve-text">Cleared all 3 failed first-semester subjects in first back examination attempt — demonstrating strong recovery and determination</div>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /left-col -->
+
+    <!-- ── RIGHT COLUMN ── -->
+    <div class="right-col">
+
+      <!-- CONTACT -->
+      <div class="side-card">
+        <div class="side-card-header">
+          <span>📬</span>
+          <div class="side-card-title">Contact Information</div>
+        </div>
+        <div class="side-card-body">
+          <div class="contact-row">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-value">Kamane-8, Hetauda, Makwanpur, Nepal</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-value"><a href="tel:+9779840038769">+977-9840038769</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value"><a href="mailto:prayashkaushik@gmail.com">prayashkaushik@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🎂</div>
+            <div>
+              <div class="contact-label">Date of Birth</div>
+              <div class="contact-value">23 December 2003</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LANGUAGES -->
+      <div class="side-card">
+        <div class="side-card-header">
+          <span>🌐</span>
+          <div class="side-card-title">Languages</div>
+        </div>
+        <div class="side-card-body">
+          <div class="lang-item">
+            <span class="lang-name">Nepali</span>
+            <span class="lang-level level-native">Native</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">English</span>
+            <span class="lang-level level-prof">Professional</span>
+          </div>
+          <div class="lang-item">
+            <span class="lang-name">Hindi</span>
+            <span class="lang-level level-conv">Conversational</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFICIAL DOCUMENTS -->
+      <div id="documents" class="side-card">
+        <div class="side-card-header">
+          <span>📄</span>
+          <div class="side-card-title">Official Documents & References</div>
+        </div>
+        <div class="side-card-body">
+          <div class="doc-item"><div class="doc-dot"></div>CIAA Complaint — Kathmandu (2081/05/27)</div>
+          <div class="doc-item"><div class="doc-dot"></div>US Air Force FOIA Response — Case No. 2026-01711-F (Dec 16, 2025)</div>
+          <div class="doc-item"><div class="doc-dot"></div>US INDOPACOM Official Letter — Case No. 2026-F-022, FOIA Manager Rose Greco, Hawaii (Feb 17, 2026)</div>
+          <div class="doc-item"><div class="doc-dot"></div>Nepal Ministry of Foreign Affairs RTI — Reg. No. 12-17629376</div>
+          <div class="doc-item"><div class="doc-dot"></div>Nepal Ministry of Defence RTI — Ch.No. 1108 (2082/08/09)</div>
+          <div class="doc-item"><div class="doc-dot"></div>Nepal CAAN RTI — Letter No. 1261 (2082/08/28)</div>
+          <div class="doc-item"><div class="doc-dot"></div>Academic Transcripts: BALLB Semesters 1–7, RJU</div>
+          <div class="doc-item"><div class="doc-dot"></div>Grade XII NEB — Issue No. 04-058672</div>
+          <div class="doc-item"><div class="doc-dot"></div>SEE Grade X — Symbol No: 0334466B</div>
+        </div>
+      </div>
+
+      <!-- QUICK FACTS -->
+      <div class="side-card">
+        <div class="side-card-header">
+          <span>⚡</span>
+          <div class="side-card-title">Quick Facts</div>
+        </div>
+        <div class="side-card-body">
+          <div class="doc-item"><div class="doc-dot"></div><strong>University:</strong> Rajarshi Janak University</div>
+          <div class="doc-item"><div class="doc-dot"></div><strong>Programme:</strong> BALLB (Semester 8 of 10)</div>
+          <div class="doc-item"><div class="doc-dot"></div><strong>Registration:</strong> 1-3-2-015-2022</div>
+          <div class="doc-item"><div class="doc-dot"></div><strong>CGPA:</strong> 3.00/4.00 — First Division</div>
+          <div class="doc-item"><div class="doc-dot"></div><strong>Best Semester:</strong> Sem 3 — SGPA 3.35</div>
+          <div class="doc-item"><div class="doc-dot"></div><strong>Published In:</strong> Hank Today (national)</div>
+          <div class="doc-item"><div class="doc-dot"></div><strong>CV Prepared:</strong> March 2026 · Europass Format</div>
+        </div>
+      </div>
+
+    </div><!-- /right-col -->
+
+  </div><!-- /content-wrapper -->
+
+  <footer class="page-footer">
+    Prayash Kaushik Dhital · prayashkaushik@gmail.com · +977-9840038769 · Kamane-8, Hetauda, Makwanpur, Nepal<br>
+    <span style="font-size:11px;opacity:0.6">CV Site — Last updated March 2026</span>
+  </footer>
+
+</main>
+
+<!-- ============================================================
+     JAVASCRIPT — Sidebar toggle & active nav highlighting
+     ============================================================ -->
+<script>
+// ── Mobile sidebar toggle ──
+const hamburger = document.getElementById('hamburger');
+const sidebar   = document.getElementById('sidebar');
+const overlay   = document.getElementById('overlay');
+
+hamburger.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('open');
+});
+overlay.addEventListener('click', () => {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('open');
+});
+
+// ── Active nav link on scroll ──
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks  = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + entry.target.id) {
+          link.classList.add('active');
+        }
+      });
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
